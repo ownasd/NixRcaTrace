@@ -1,0 +1,88 @@
+<Page x:Class="NixRcaTrace.UI.ReportsView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="700" d:DesignWidth="1000"
+      Title="ReportsView">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ── Top Filter Bar ── -->
+        <Border Grid.Row="0" Margin="0,0,0,25" Padding="25" Background="{DynamicResource PanelBackgroundBrush}" CornerRadius="15">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Filter &amp; Search Records" Foreground="{DynamicResource PrimaryTextBrush}" FontSize="16" FontWeight="SemiBold"/>
+                    <Button Grid.Column="1" Content="⬇ Export Filtered to CSV" Click="BtnExport_Click" Style="{DynamicResource PrimaryButtonStyle}" Height="35"/>
+                </Grid>
+
+                <WrapPanel Margin="0,20,0,0">
+                    <StackPanel Margin="0,0,25,0">
+                        <TextBlock Text="Report Type" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" Margin="0,0,0,8"/>
+                        <ComboBox x:Name="cmbReportType" SelectionChanged="CmbReportType_SelectionChanged" Width="200" Height="40">
+                            <ComboBoxItem Content="Testing RCA Records" IsSelected="True"/>
+                            <ComboBoxItem Content="Material Rejections"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,25,0">
+                        <TextBlock Text="From Date" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" Margin="0,0,0,8"/>
+                        <DatePicker x:Name="dpFrom" Width="150" Height="40"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,25,0">
+                        <TextBlock Text="To Date" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" Margin="0,0,0,8"/>
+                        <DatePicker x:Name="dpTo" Width="150" Height="40"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,25,0">
+                        <TextBlock Text="Search (MAC/Part ID)" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" Margin="0,0,0,8"/>
+                        <TextBox x:Name="txtSearch" Width="200" Height="40" VerticalContentAlignment="Center"/>
+                    </StackPanel>
+
+                    <Button Content="🔍 Apply Filters" Click="BtnApplyFilters_Click" Style="{DynamicResource PrimaryButtonStyle}" Width="140" Height="40" Margin="0,18,0,0"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ── Data Results ── -->
+        <Border Grid.Row="1" Background="{DynamicResource PanelBackgroundBrush}" CornerRadius="15" Padding="2">
+            <Grid>
+                <!-- Testing RCA Grid -->
+                <DataGrid x:Name="dgRca" Visibility="Visible">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Date" Binding="{Binding RcaDate}" Width="160"/>
+                        <DataGridTextColumn Header="Serial ID" Binding="{Binding MacId}" Width="150"/>
+                        <DataGridTextColumn Header="Root Cause" Binding="{Binding RootCause}" Width="*"/>
+                        <DataGridTextColumn Header="Engineer" Binding="{Binding Engineer}" Width="120"/>
+                        <DataGridTextColumn Header="Action Taken" Binding="{Binding ActionTaken}" Width="*"/>
+                        <DataGridTextColumn Header="Handover To" Binding="{Binding HandoverTo}" Width="150"/>
+                        <DataGridTextColumn Header="Sync" Binding="{Binding Synced}" Width="60"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Material Rejection Grid -->
+                <DataGrid x:Name="dgMaterial" Visibility="Collapsed">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Date" Binding="{Binding RejectDate}" Width="160"/>
+                        <DataGridTextColumn Header="Category" Binding="{Binding MaterialCategory}" Width="120"/>
+                        <DataGridTextColumn Header="Part ID" Binding="{Binding PartIdentifier}" Width="180"/>
+                        <DataGridTextColumn Header="Reason" Binding="{Binding RejectReason}" Width="*"/>
+                        <DataGridTextColumn Header="Qty" Binding="{Binding Quantity}" Width="60"/>
+                        <DataGridTextColumn Header="Handover" Binding="{Binding HandoverTo}" Width="150"/>
+                        <DataGridTextColumn Header="Sync" Binding="{Binding Synced}" Width="60"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

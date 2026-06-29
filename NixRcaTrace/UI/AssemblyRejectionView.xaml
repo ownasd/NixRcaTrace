@@ -1,0 +1,45 @@
+<Page x:Class="NixRcaTrace.UI.AssemblyRejectionView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Assembly Rejection Form">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="🗑️ Assembly Line - Material &amp; Process Rejections" Foreground="{DynamicResource PrimaryTextBrush}" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Border Background="{DynamicResource PanelBackgroundBrush}" CornerRadius="8" Padding="20" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                <StackPanel>
+                    
+                    <TextBlock Text="Material Category:" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="cmbCategory" Width="300" HorizontalAlignment="Left" FontSize="16" Height="30" Margin="0,0,0,15">
+                        <ComboBoxItem Content="PCBA"/>
+                        <ComboBoxItem Content="Mechanical"/>
+                        <ComboBoxItem Content="Plastic"/>
+                        <ComboBoxItem Content="Rubber"/>
+                        <ComboBoxItem Content="Metal"/>
+                        <ComboBoxItem Content="Other"/>
+                    </ComboBox>
+
+                    <TextBlock Text="Part Name / Serial (Scan or Type):" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtPartIdentifier" Width="300" HorizontalAlignment="Left" Margin="0,0,0,15"/>
+                    <TextBlock Text="(Supports both Barcode Scans and Manual Names)" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="11" Margin="0,-12,0,15"/>
+
+                    <TextBlock Text="Quantity:" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtQuantity" Text="1" Width="100" HorizontalAlignment="Left" Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Reject Reason:" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtReason" Height="60" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Handover To (e.g. QA Dept / Scrap Yard):" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtHandover" Width="300" HorizontalAlignment="Left" Margin="0,0,0,20"/>
+
+                    <Button Content="Log Material Rejection" Click="BtnSubmit_Click" Style="{DynamicResource PrimaryButtonStyle}" Width="300" HorizontalAlignment="Left" Height="40" FontSize="16"/>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</Page>
